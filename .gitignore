@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vite/
+coverage/
+.DS_Store
+.env
+.env.*
+!.env.example
+firmware/esp32-s3/include/config.h
+firmware/esp32-s3/.pio/
+references/upstream/
+
+*.tsbuildinfo

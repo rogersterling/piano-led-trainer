@@ -1,0 +1,60 @@
+{
+  "researchedAt": "2026-07-18",
+  "projects": [
+    {
+      "name": "Piano LED Visualizer",
+      "repository": "https://github.com/onlaj/Piano-LED-Visualizer",
+      "branch": "master",
+      "license": "MIT",
+      "role": "Primary learning-mode and Raspberry Pi appliance reference",
+      "priority": 1
+    },
+    {
+      "name": "PianoLux ESP32",
+      "repository": "https://github.com/serifpersia/pianolux-esp32",
+      "branch": "main",
+      "license": "MIT",
+      "archived": "2026-02-19",
+      "role": "Primary ESP32-S3 USB/BLE/network MIDI and LED mapping reference",
+      "priority": 1
+    },
+    {
+      "name": "PianoBooster",
+      "repository": "https://github.com/pianobooster/PianoBooster",
+      "branch": "develop",
+      "license": "GPL-3.0-or-later",
+      "role": "Behavioral reference for follow-the-player and hand-separated practice",
+      "priority": 2
+    },
+    {
+      "name": "ESPianoLED",
+      "repository": "https://github.com/martipops/ESPianoLED",
+      "branch": "master",
+      "license": "VERIFY_BEFORE_COPYING",
+      "role": "Compact ESP32-S3 MIDI-to-LED reference",
+      "priority": 3
+    },
+    {
+      "name": "MIDI2Neopixel",
+      "repository": "https://github.com/stanoba/MIDI2Neopixel",
+      "branch": "master",
+      "license": "VERIFY_BEFORE_COPYING",
+      "role": "Simple maker implementation and note-to-pixel reference",
+      "priority": 3
+    },
+    {
+      "name": "Piano Key Illuminator",
+      "repository": "https://github.com/rydercalmdown/piano_key_illuminator",
+      "branch": "main",
+      "license": "VERIFY_BEFORE_COPYING",
+      "role": "Minimal Raspberry Pi MIDI illuminator reference",
+      "priority": 4
+    }
+  ],
+  "platformDocs": [
+    "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/usb_host.html",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API",
+    "https://github.com/tonaljs/tonal",
+    "https://www.npmjs.com/package/@tonejs/midi"
+  ]
+}
