@@ -14,7 +14,7 @@ parts into the finished 176-pixel rail harness.
 
 The Kimball has 0.216 inches (5.486 mm) of clearance. The finished mounted rail
 should be 0.180 inches (4.57 mm) or less and must never exceed 0.200 inches
-(5.08 mm). The current thin design uses a 14 x 4 mm continuous silicone sleeve
+(5.08 mm). The current thin design uses a 14.5 x 4 mm continuous silicone sleeve
 and 0.05 mm diffuser film. A standard 10 mm-tall aluminum channel cannot fit.
 
 ## Wiring

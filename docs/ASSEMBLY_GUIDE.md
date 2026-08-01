@@ -84,7 +84,7 @@ or heat-shrink these parts himself.
   low-brightness test. Its blue data lead must have its own insulated 470 ohm
   series resistor.
 - Add a clean frosted diffuser. A suitable starting concept is a continuous
-  clear silicone sleeve for a 12 mm strip with a 14 x 4 mm outside section,
+  clear silicone sleeve for a 12 mm strip with a 14.5 x 4 mm outside section,
   plus a thin diffuser film or liner. A shim-thin metal backer is allowed only
   if the complete mounted stack remains within the height limit.
 - First fabricate a 6-to-12-inch sample using the actual strip, sleeve,
@@ -129,7 +129,7 @@ before opening terminal levers.
       orange levers. It is the shared-ground bus.
 - [ ] **18 AWG red/black two-conductor cable** — red is always +5 V and black is
       always ground. Never improvise different colors for power.
-- [ ] **Ultra-low-profile sleeve and diffuser** — continuous 14 x 4 mm sleeve,
+- [ ] **Ultra-low-profile sleeve and diffuser** — continuous 14.5 x 4 mm sleeve,
       50-micron frosted diffuser film, and an optional shim-thin backer. A
       standard 10 mm-tall LED channel cannot fit the piano.
 - [ ] **USB-A to USB-C data cable, Adafruit PID 4474** — used to program and
@@ -436,5 +436,5 @@ use the 20 V range on a manual-ranging meter).
 - [Adafruit UL-listed 5 V 4 A supply](https://www.adafruit.com/product/1466)
 - [WAGO 221-413](https://www.digikey.com/en/products/detail/wago-corporation/221-413/13549610)
 - [WAGO 221-415](https://www.digikey.com/en/products/detail/wago-corporation/221-415/13549457)
-- [Clear 12 mm-strip silicone sleeve](https://lumicrest.com/product/silicone-waterproofing-sleeve-for-led-strips/)
+- [Clear 12 mm-strip silicone sleeve](https://www.optim-tec.com/product/clear-flexible-waterproof-silicone-tube-channel-for-8mm10mm12mm-led-strip/)
 - [3M Envision 3735 LED diffuser film](https://www.3m.co.uk/3M/en_GB/p/dc/v101324387/)

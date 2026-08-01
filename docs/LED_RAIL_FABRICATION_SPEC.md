@@ -25,7 +25,7 @@ protected.
   before the full rail is assembled.
 
 Use the bare 12 mm strip inside a continuous clear silicone sleeve that is
-14 mm wide by 4 mm high, with 50-micron frosted diffuser film. Prefer no metal
+14.5 mm wide by 4 mm high, with 50-micron frosted diffuser film. Prefer no metal
 backer. A shim-thin backer is allowed only if the full mounted stack stays below
 the height limit and every live pad is insulated from it.
 
