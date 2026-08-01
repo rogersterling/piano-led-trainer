@@ -1,17 +1,41 @@
 import { Midi } from "@tonejs/midi";
-import type { TimelineEvent, TrainingNote } from "@piano-led/protocol";
+import type { Hand, TimelineEvent, TrainingNote } from "@piano-led/protocol";
+
+export type MidiTrackSelection = {
+  trackIndex: number;
+  hand: Hand;
+};
 
 export async function parseMidiFile(file: File): Promise<TimelineEvent[]> {
-  const bytes = await file.arrayBuffer();
+  return parseMidiArrayBuffer(await file.arrayBuffer());
+}
+
+export function parseMidiArrayBuffer(
+  bytes: ArrayBuffer,
+  selection?: readonly MidiTrackSelection[],
+): TimelineEvent[] {
   const midi = new Midi(bytes);
-  const notes: TrainingNote[] = midi.tracks.flatMap((track, trackIndex) =>
-    track.notes.map((note) => ({
+  const selectedTracks = selection
+    ? selection.map(({ trackIndex, hand }) => ({
+        track: midi.tracks[trackIndex],
+        trackIndex,
+        hand,
+      }))
+    : midi.tracks.map((track, trackIndex) => ({
+        track,
+        trackIndex,
+        hand: trackIndex === 0 ? ("right" as const) : ("left" as const),
+      }));
+
+  const notes: TrainingNote[] = selectedTracks.flatMap(
+    ({ track, trackIndex, hand }) =>
+      (track?.notes ?? []).map((note) => ({
       id: `midi-${trackIndex}-${note.ticks}-${note.midi}`,
       midi: note.midi,
       startMs: note.time * 1000,
       endMs: (note.time + note.duration) * 1000,
       velocity: note.velocity,
-      hand: trackIndex === 0 ? "right" : "left",
+      hand,
       label: note.name,
     })),
   );
@@ -24,7 +48,13 @@ export async function parseMidiFile(file: File): Promise<TimelineEvent[]> {
     const endMs = boundaries[index + 1];
     const active = notes.filter((note) => note.startMs <= startMs && note.endMs > startMs);
     if (active.length > 0) {
-      events.push({ id: `midi-frame-${index}`, startMs, endMs, notes: active, label: "MIDI" });
+      events.push({
+        id: `midi-frame-${index}`,
+        startMs,
+        endMs,
+        notes: active,
+        label: "Rhodes",
+      });
     }
   }
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-NAME="${1:-piano-led-trainer-next}"
-VISIBILITY="${2:---private}"
+NAME="${1:-piano-led-trainer}"
+VISIBILITY="${2:---public}"
 
 if ! command -v gh >/dev/null 2>&1; then
   echo "GitHub CLI (gh) is required." >&2

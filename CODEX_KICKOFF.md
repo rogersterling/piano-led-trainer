@@ -1,4 +1,4 @@
-# First Codex task
+# Next product milestone
 
 Implement **manual song synchronization** without adding a backend.
 

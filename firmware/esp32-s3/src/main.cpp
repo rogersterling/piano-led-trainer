@@ -12,7 +12,10 @@ namespace {
 constexpr uint8_t kLowestMidi = 21;
 constexpr uint8_t kHighestMidi = 108;
 constexpr uint8_t kWhiteKeys = 52;
+constexpr uint16_t kKeyCenterHalfSteps = (kWhiteKeys - 1) * 2;
 constexpr size_t kMaxPayload = 8192;
+
+static_assert(LED_COUNT >= 2, "LED_COUNT must provide at least two calibration endpoints");
 
 CRGB leds[LED_COUNT];
 WebSocketsServer socket(WEBSOCKET_PORT);
@@ -31,20 +34,35 @@ bool isBlack(uint8_t midi) {
   }
 }
 
-float keyCenter(uint8_t midi) {
+uint16_t keyCenterHalfSteps(uint8_t midi) {
   uint8_t whiteBefore = 0;
   for (uint8_t note = kLowestMidi; note < midi; note++) if (!isBlack(note)) whiteBefore++;
-  return isBlack(midi) ? static_cast<float>(whiteBefore) : static_cast<float>(whiteBefore) + 0.5f;
+  return isBlack(midi) ? whiteBefore * 2 - 1 : whiteBefore * 2;
+}
+
+int clampInteger(int value, int minimum, int maximum) {
+  if (value < minimum) return minimum;
+  if (value > maximum) return maximum;
+  return value;
+}
+
+void normalizeCalibration(int requestedFirst, int requestedLast) {
+  firstLed = static_cast<uint16_t>(clampInteger(requestedFirst, 0, LED_COUNT - 2));
+  lastLed = static_cast<uint16_t>(clampInteger(requestedLast, firstLed + 1, LED_COUNT - 1));
 }
 
 void rebuildMap() {
   for (auto &pixel : midiToLed) pixel = firstLed;
-  const float span = static_cast<float>(lastLed - firstLed);
+  const uint32_t span = lastLed - firstLed;
   for (uint8_t midi = kLowestMidi; midi <= kHighestMidi; midi++) {
-    float normalized = keyCenter(midi) / static_cast<float>(kWhiteKeys);
-    if (reverseStrip) normalized = 1.0f - normalized;
-    const int pixel = lroundf(firstLed + normalized * span);
-    midiToLed[midi] = static_cast<uint16_t>(constrain(pixel, 0, LED_COUNT - 1));
+    uint16_t center = keyCenterHalfSteps(midi);
+    if (reverseStrip) center = kKeyCenterHalfSteps - center;
+
+    // Integer half-up rounding matches Math.round() in the browser mapping.
+    const uint32_t offset =
+        (static_cast<uint32_t>(center) * span + kKeyCenterHalfSteps / 2) /
+        kKeyCenterHalfSteps;
+    midiToLed[midi] = firstLed + offset;
   }
 }
 
@@ -66,8 +84,7 @@ void loadConfig() {
   brightness = preferences.getUChar("brightness", DEFAULT_BRIGHTNESS);
   maxMilliamps = preferences.getUShort("milliamps", DEFAULT_MAX_MILLIAMPS);
   preferences.end();
-  firstLed = constrain(firstLed, 0, LED_COUNT - 2);
-  lastLed = constrain(lastLed, firstLed + 1, LED_COUNT - 1);
+  normalizeCalibration(firstLed, lastLed);
   brightness = constrain(brightness, 1, 180);
   maxMilliamps = constrain(maxMilliamps, 500, 10000);
 }
@@ -137,13 +154,10 @@ void handleText(uint8_t client, uint8_t *payload, size_t length) {
   if (!strcmp(type, "calibration")) {
     const int requestedFirst = document["firstLed"] | firstLed;
     const int requestedLast = document["lastLed"] | lastLed;
-    if (requestedFirst >= 0 && requestedLast > requestedFirst && requestedLast < LED_COUNT) {
-      firstLed = requestedFirst;
-      lastLed = requestedLast;
-      reverseStrip = document["reverse"] | reverseStrip;
-      rebuildMap();
-      saveConfig();
-    }
+    normalizeCalibration(requestedFirst, requestedLast);
+    reverseStrip = document["reverse"] | reverseStrip;
+    rebuildMap();
+    saveConfig();
     sendStatus(client);
   }
 }

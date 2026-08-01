@@ -1,22 +1,23 @@
 # Validation status
 
-Validated on July 18, 2026.
+Validated on August 1, 2026.
 
 ## Passed
 
-- `npm install`
+- `npm run check`
 - TypeScript checks for the web app, music engine, and shared protocol
-- Four music-engine tests
+- 21 web, music-engine, and protocol tests
 - Production Vite/PWA build
-- JSON syntax for package and reference manifests
-- Shell syntax for helper scripts
+- Adafruit Metro ESP32-S3 PlatformIO firmware build
 
-## Not fully verified in this environment
-
-The ESP32 PlatformIO compile was attempted, but the `espressif32` platform download did not complete within the execution window. The firmware was reviewed for obvious Arduino/FastLED/ArduinoJson issues, but it should be compiled locally before flashing hardware:
+## Firmware command
 
 ```bash
 cd firmware/esp32-s3
-cp include/config.example.h include/config.h
+cp include/config.example.h include/config.h # first run only
 pio run
 ```
+
+The current build emits deprecation warnings from third-party FastLED,
+WebSockets, and ArduinoJson code. It still compiles successfully for
+`adafruit_metro_esp32s3`.

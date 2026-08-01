@@ -9,5 +9,11 @@ coverage/
 firmware/esp32-s3/include/config.h
 firmware/esp32-s3/.pio/
 references/upstream/
+private/
+apps/web/public/local-lessons/
+artifacts/
+output/
+docs/CRAIGSLIST_FABRICATOR_RESPONSES.md
+docs/LED_RAIL_FABRICATOR_POST.md
 
 *.tsbuildinfo

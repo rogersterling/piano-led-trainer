@@ -29,6 +29,11 @@ export class WebMidiInput {
     return names;
   }
 
+  reset(): void {
+    this.active.clear();
+    this.publish();
+  }
+
   private handle(event: MIDIMessageEvent): void {
     const data = event.data;
     if (!data) return;
@@ -38,6 +43,10 @@ export class WebMidiInput {
     const command = status & 0xf0;
     if (command === 0x90 && velocity > 0) this.active.add(note);
     if (command === 0x80 || (command === 0x90 && velocity === 0)) this.active.delete(note);
+    this.publish();
+  }
+
+  private publish(): void {
     this.listeners.forEach((listener) => listener(new Set(this.active)));
   }
 }
